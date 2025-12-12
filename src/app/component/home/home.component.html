@@ -1,0 +1,41 @@
+<div class="report-container">
+
+  <div class="left-content">
+
+    <div class="chart-section">
+      <div style="width: 400px; height: 400px;">
+        <canvas baseChart [data]="LineChartData" [type]="LineChartType" [options]="LineChartOptions">
+        </canvas>
+      </div>
+
+    </div>
+
+    <div class="table-section" *ngIf="isAdmin">
+      <table>
+        <thead>
+          <tr>
+            <th>Guia Turistico</th>
+            <th>Calificacion Promedio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of reporteData">
+            <td>{{ item.nombreguiaturistico }}</td>
+            <td>{{ item.puntuacionpromedio | number:'1.0-0' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+  <div class="right-content">
+
+    <h2>Reynaldo Fabio Vilca Villanueva</h2>
+    <p class="nrc">NRC: 5007</p>
+
+    <div class="certificate-container">
+      <img src="assets/scrum-certificate.jpg" alt="Certificado SCRUMstudy" class="certificate-img">
+    </div>
+
+  </div>
+</div>

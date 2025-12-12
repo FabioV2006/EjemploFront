@@ -1,0 +1,53 @@
+<div class="login-wrapper">
+  <!-- Sección izquierda - Foto personal -->
+  <div class="login-photo-section">
+    <img src="assets/profile-photo.jpg" alt="Profile Photo" class="profile-photo">
+  </div>
+
+  <!-- Sección derecha - Formulario -->
+  <div class="login-form-section">
+    <div class="login-card">
+      <!-- Logo y título UPC -->
+      <div class="login-header">
+        <h1 class="upc-title">UPC</h1>
+        <h2 class="upc-subtitle">Universidad Peruana</h2>
+        <h2 class="upc-subtitle">de Ciencias Aplicadas</h2>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <!-- Campo Username -->
+        <mat-form-field appearance="outline" class="login-field">
+          <mat-label>Username</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="username" placeholder="Username">
+        </mat-form-field>
+
+        <!-- Campo Password -->
+        <mat-form-field appearance="outline" class="login-field">
+          <mat-label>Password</mat-label>
+          <mat-icon matPrefix>lock</mat-icon>
+          <input matInput type="password" formControlName="password">
+          <mat-icon matSuffix>visibility</mat-icon>
+        </mat-form-field>
+
+        <!-- Remember me y Forgot password -->
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <!-- Error message -->
+        <div *ngIf="errorMsg" class="error-message">{{ errorMsg }}</div>
+
+        <!-- Botón Login -->
+        <button mat-raised-button color="primary" type="submit" [disabled]="!loginForm.valid" class="login-button">
+          LOGIN
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

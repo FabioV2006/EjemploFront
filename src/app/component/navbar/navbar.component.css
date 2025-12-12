@@ -1,0 +1,25 @@
+mat-toolbar {
+
+  background-color: #C2FF99  !important; /* ⚠️ COLOR ASIGNADO */
+
+  color: #000;
+
+}
+
+
+
+.spacer {
+
+  flex: 1;
+
+}
+
+
+
+.user-info {
+
+  margin-right: 20px;
+
+  font-size: 14px;
+
+}
